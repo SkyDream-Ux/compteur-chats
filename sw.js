@@ -1,4 +1,4 @@
-const CACHE = "compteur-chats-v4";
+const CACHE = "compteur-chats-v5";
 const FICHIERS = [
   ".",
   "index.html",
@@ -11,10 +11,30 @@ self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE).then((cache) => cache.addAll(FICHIERS))
   );
+  self.skipWaiting();
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches.keys().then((noms) =>
+      Promise.all(
+        noms
+          .filter((nom) => nom !== CACHE)
+          .map((nom) => caches.delete(nom))
+      )
+    )
+  );
+  self.clients.claim();
 });
 
 self.addEventListener("fetch", (event) => {
   event.respondWith(
-    caches.match(event.request).then((reponse) => reponse || fetch(event.request))
+    fetch(event.request)
+      .then((reponse) => {
+        const copie = reponse.clone();
+        caches.open(CACHE).then((cache) => cache.put(event.request, copie));
+        return reponse;
+      })
+      .catch(() => caches.match(event.request))
   );
 });
