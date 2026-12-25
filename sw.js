@@ -1,4 +1,4 @@
-const CACHE = "compteur-chats-v1";
+const CACHE = "compteur-chats-v2";
 const FICHIERS = [
   ".",
   "index.html",
