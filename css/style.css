@@ -7,6 +7,10 @@ body {
   text-align: center;
 }
 
+h1 {
+    color: blue;
+}
+
 #compteur {
   font-size: 4rem;
   font-weight: bold;
