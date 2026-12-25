@@ -21,5 +21,8 @@ boutonReset.addEventListener("click", () =>{
     mettreAJour();
 })
 
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js");
+}
 
 
